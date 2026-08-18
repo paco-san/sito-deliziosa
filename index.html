@@ -333,6 +333,10 @@
   ⚠️ Chiusi per ferie da Lunedì 6 a Martedì 14 Luglio compresi — Riapriamo Mercoledì 15 Luglio
 </div>
 
+<div id="closure-banner-agosto" class="closure-banner">
+  ⚠️ Chiusi per ferie dal 24 Agosto all'8 Settembre compresi — Riapriamo il 9 Settembre
+</div>
+
 <nav class="nav">
   <a class="nav-logo" href="#top">
     <img src="logo.png" alt="La Deliziosa">
@@ -493,12 +497,22 @@
 </footer>
 
 <script>
-  // Mostra l'avviso di chiusura solo fino al 14 luglio 2026 incluso.
-  // Dal 15 luglio in poi (o in qualunque visita successiva) sparisce da solo.
+  // Banner chiusura Luglio: visibile solo fino al 14 luglio 2026 incluso.
   (function() {
     var cutoff = new Date(2026, 6, 15, 0, 0, 0); // 15 luglio 2026, mezzanotte
     if (new Date() < cutoff) {
       var banner = document.getElementById('closure-banner');
+      if (banner) banner.style.display = 'block';
+    }
+  })();
+
+  // Banner chiusura Agosto/Settembre: visibile solo dal 24 agosto all'8 settembre 2026 incluso.
+  (function() {
+    var start = new Date(2026, 7, 24, 0, 0, 0);  // 24 agosto 2026, mezzanotte
+    var end   = new Date(2026, 8, 9, 0, 0, 0);   // 9 settembre 2026, mezzanotte (limite escluso)
+    var now = new Date();
+    if (now >= start && now < end) {
+      var banner = document.getElementById('closure-banner-agosto');
       if (banner) banner.style.display = 'block';
     }
   })();
