@@ -329,12 +329,8 @@
 </head>
 <body>
 
-<div id="closure-banner" class="closure-banner">
-  ⚠️ Chiusi per ferie da Lunedì 6 a Martedì 14 Luglio compresi — Riapriamo Mercoledì 15 Luglio
-</div>
-
-<div id="closure-banner-agosto" class="closure-banner">
-  ⚠️ Chiusi per ferie dal 24 Agosto all'8 Settembre compresi — Riapriamo il 9 Settembre
+<div id="closure-banner-inverno" class="closure-banner">
+  🎄 Chiusi per ferie dal 24 Dicembre al 6 Gennaio compresi — Riapriamo giovedì 7 Gennaio 🎅 Buone Feste a tutti! ✨
 </div>
 
 <nav class="nav">
@@ -497,22 +493,11 @@
 </footer>
 
 <script>
-  // Banner chiusura Luglio: visibile solo fino al 14 luglio 2026 incluso.
+  // Banner ferie invernali: visibile subito e fino al 6 gennaio 2027 incluso, sparisce dal 7 gennaio.
   (function() {
-    var cutoff = new Date(2026, 6, 15, 0, 0, 0); // 15 luglio 2026, mezzanotte
-    if (new Date() < cutoff) {
-      var banner = document.getElementById('closure-banner');
-      if (banner) banner.style.display = 'block';
-    }
-  })();
-
-  // Banner chiusura Agosto/Settembre: visibile solo dal 24 agosto all'8 settembre 2026 incluso.
-  (function() {
-    var start = new Date(2026, 7, 24, 0, 0, 0);  // 24 agosto 2026, mezzanotte
-    var end   = new Date(2026, 8, 9, 0, 0, 0);   // 9 settembre 2026, mezzanotte (limite escluso)
-    var now = new Date();
-    if (now >= start && now < end) {
-      var banner = document.getElementById('closure-banner-agosto');
+    var end = new Date(2027, 0, 7, 0, 0, 0); // 7 gennaio 2027, mezzanotte (limite escluso)
+    if (new Date() < end) {
+      var banner = document.getElementById('closure-banner-inverno');
       if (banner) banner.style.display = 'block';
     }
   })();
